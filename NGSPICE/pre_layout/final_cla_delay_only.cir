@@ -1,0 +1,232 @@
+FIVE bit CLA Adder
+
+.include TSMC_180nm.txt
+.include "gate_modules.cir"
+.include "carry_modules.cir"
+.param lambda=0.09u
+.global gnd vdd
+
+Vdd vdd gnd 1.8v
+
+******************************************************************
+* CLOCK GENERATION
+* Period = 10ns, Duty Cycle = 50%
+* Delay = 5ns (Matches Verilog: starts 0, toggles at #5)
+* Rise/Fall = 0.05ns
+******************************************************************
+Vclk clk gnd PULSE(0 1.8 5ns 0.05ns 0.05ns 4.95ns 10ns)
+
+******************************************************************
+* INPUT A [4:0] SEQUENCES
+******************************************************************
+
+
+VA4 da4 gnd PWL(
+    + 0ns     0
+    + 10ns    0     10.05ns 1.8
+)
+
+
+VA3 da3 gnd PWL(
+    + 0ns     0
+    + 10ns    0     10.05ns   1.8
+    ;+ 30ns    1.8   30.05ns   0
+)
+
+
+VA2 da2 gnd PWL(
+    + 0ns     0
+    + 10ns    0     10.05ns   1.8
+    ;+ 30ns    0     30.05ns   1.8
+)
+
+
+VA1 da1 gnd PWL(
+    + 0ns     0
+    + 10ns    0     10.05ns   1.8
+    ;+ 30ns    1.8   30.05ns   0
+)
+
+
+VA0 da0 gnd PWL(
+    + 0ns     0
+    + 10ns    0     10.05ns   1.8
+    ;+ 30ns    1.8   30.05ns   0
+)
+
+
+
+VB4 db4 gnd PWL(
+    + 0ns     0
+    + 10ns    0     10.05ns   1.8
+    ;+ 30ns    1.8   30.05ns   0
+)
+
+
+VB3 db3 gnd PWL(
+    + 0ns     0
+    + 10ns    0     10.05ns   1.8
+    ;+ 30ns    1.8   30.05ns   0
+)
+
+
+VB2 db2 gnd PWL(
+    + 0ns     0
+    + 10ns    0     10.05ns   1.8
+    ;+ 30ns    1.8   30.05ns   0
+)
+
+
+VB1 db1 gnd PWL(
+    + 0ns     0
+    + 10ns    0     10.05ns   1.8
+    ;+ 30ns    1.8   30.05ns   0
+)
+
+
+VB0 db0 gnd PWL(
+    + 0ns     0
+    + 10ns    0     10.05ns   1.8
+    ;+ 30ns    1.8   30.05ns   0
+)
+
+******* CIRCUIT **********
+
+**** clk ****
+
+xclk1 clk1_bar clk vdd gnd inv width_P = {30*lambda} width_N = {10*lambda}
+xclk2 clk2_bar clk vdd gnd inv width_P = {30*lambda} width_N = {10*lambda}
+
+**** FLOPS ****
+
+**** IN ****
+
+xa4 qa4 da4 clk clk1_bar vdd gnd d_flop
+xa3 qa3 da3 clk clk1_bar vdd gnd d_flop
+xa2 qa2 da2 clk clk1_bar vdd gnd d_flop
+xa1 qa1 da1 clk clk1_bar vdd gnd d_flop
+xa0 qa0 da0 clk clk1_bar vdd gnd d_flop
+
+xb4 qb4 db4 clk clk1_bar vdd gnd d_flop
+xb3 qb3 db3 clk clk1_bar vdd gnd d_flop
+xb2 qb2 db2 clk clk1_bar vdd gnd d_flop
+xb1 qb1 db1 clk clk1_bar vdd gnd d_flop
+xb0 qb0 db0 clk clk1_bar vdd gnd d_flop
+
+**** OUT ****
+
+xds4 qs4 s4 clk clk2_bar vdd gnd d_flop
+xds3 qs3 s3 clk clk2_bar vdd gnd d_flop
+xds2 qs2 s2 clk clk2_bar vdd gnd d_flop
+xds1 qs1 s1 clk clk2_bar vdd gnd d_flop
+xds0 qs0 s0 clk clk2_bar vdd gnd d_flop
+xcout cout c5 clk clk2_bar vdd gnd d_flop
+
+**** LOAD ****
+
+xl1 temp1 qs4 vdd gnd inv width_P = {20*lambda} width_N = {10*lambda} 
+xl2 temp2 qs3 vdd gnd inv width_P = {20*lambda} width_N = {10*lambda} 
+xl3 temp3 qs2 vdd gnd inv width_P = {20*lambda} width_N = {10*lambda} 
+xl4 temp4 qs1 vdd gnd inv width_P = {20*lambda} width_N = {10*lambda} 
+xl5 temp5 qs0 vdd gnd inv width_P = {20*lambda} width_N = {10*lambda} 
+xl6 temp6 cout vdd gnd inv width_P = {20*lambda} width_N = {10*lambda} 
+
+**** CARRY ****
+
+**** Pi ****
+
+x00 p0_bar qa0 qb0 vdd gnd nor
+x01 p1_bar qa1 qb1 vdd gnd nor
+x02 p2_bar qa2 qb2 vdd gnd nor
+x03 p3_bar qa3 qb3 vdd gnd nor
+x04 p4_bar qa4 qb4 vdd gnd nor
+
+x00b p0 p0_bar vdd gnd inv width_P = {10*lambda} width_N = {5*lambda}
+x01b p1 p1_bar vdd gnd inv width_P = {10*lambda} width_N = {5*lambda}
+x02b p2 p2_bar vdd gnd inv width_P = {10*lambda} width_N = {5*lambda}
+x03b p3 p3_bar vdd gnd inv width_P = {10*lambda} width_N = {5*lambda}
+x04b p4 p4_bar vdd gnd inv width_P = {10*lambda} width_N = {5*lambda}
+
+**** Gi ****
+
+x10 g0_bar qa0 qb0 vdd gnd nand 
+x11 g1_bar qa1 qb1 vdd gnd nand 
+x12 g2_bar qa2 qb2 vdd gnd nand 
+x13 g3_bar qa3 qb3 vdd gnd nand 
+x14 g4_bar qa4 qb4 vdd gnd nand 
+
+x10b g0 g0_bar vdd gnd inv width_P = {10*lambda} width_N = {5*lambda}
+x11b g1 g1_bar vdd gnd inv width_P = {10*lambda} width_N = {5*lambda}
+x12b g2 g2_bar vdd gnd inv width_P = {10*lambda} width_N = {5*lambda}
+x13b g3 g3_bar vdd gnd inv width_P = {10*lambda} width_N = {5*lambda}
+x14b g4 g4_bar vdd gnd inv width_P = {10*lambda} width_N = {5*lambda}
+
+**** Ci ****
+
+xc5 c5_bar p4 p3 p2 p1 g0 g1 g2 g3 g4 vdd gnd c5_total w_unit = {3*lambda}
+xc4 c4_bar p3 p2 p1 g0 g1 g2 g3 vdd gnd c4_total  w_unit={3*lambda}
+xc3 c3_bar p2 p1 g0 g1 g2 vdd gnd c3_total w_unit={3*lambda}
+xc2 c2_bar p1 g0 g1 vdd gnd c2_total w_unit={3*lambda}
+xc1 c1_bar g0 vdd gnd c1_total w_unit={5*lambda}
+
+xc5b c5 c5_bar vdd gnd inv width_P = {10*lambda} width_N = {5*lambda}
+xc4b c4 c4_bar vdd gnd inv width_P = {10*lambda} width_N = {5*lambda}
+xc3b c3 c3_bar vdd gnd inv width_P = {10*lambda} width_N = {5*lambda}
+xc2b c2 c2_bar vdd gnd inv width_P = {10*lambda} width_N = {5*lambda}
+xc1b c1 c1_bar vdd gnd inv width_P = {10*lambda} width_N = {5*lambda}
+
+**** P_xor ****
+
+xs0 s0 qa0 qb0 vdd gnd xor 
+xpx1 px1 qa1 qb1 vdd gnd xor 
+xpx2 px2 qa2 qb2 vdd gnd xor 
+xpx3 px3 qa3 qb3 vdd gnd xor 
+xpx4 px4 qa4 qb4 vdd gnd xor 
+
+**** Sum ****
+
+xs1 s1 px1 c1 vdd gnd xor 
+xs2 s2 px2 c2 vdd gnd xor 
+xs3 s3 px3 c3 vdd gnd xor 
+xs4 s4 px4 c4 vdd gnd xor 
+
+
+.control 
+
+    tran 0.1ns 120ns
+    
+
+    set color0=white
+    set color1=black
+    set curplottitle = 'Nihaal 2025122007'
+
+    let tsetup = 70ps ; calculated already previously
+    let tcq    = 200ps ; calculated already previously
+
+    *plot  v(clk)+2 v(clk1_bar)+0
+
+    *plot  v(clk)+10 v(qa4)+8 v(qa3)+6 v(qa2)+4 v(qa1)+2 v(qa0)+0
+    *plot  v(clk)+10 v(qb4)+8 v(qb3)+6 v(qb2)+4 v(qb1)+2 v(qb0)+0
+
+    meas tran tcarry_block TRIG v(clk) VAL = {1.8*0.5} RISE = 4
+    + TARG v(c5) VAL = {1.8*0.5} FALL = 1 
+
+    meas tran ttotal TRIG v(clk) VAL = {1.8*0.5} RISE = 4
+    + TARG v(s4) VAL = {1.8*0.5} RISE = 1 
+
+    
+
+
+
+    plot  v(clk)+10 v(da4)+8 v(da3)+6 v(da2)+4 v(da1)+2 v(da0)+0
+
+    plot  v(clk)+10 v(db4)+8 v(db3)+6 v(db2)+4 v(db1)+2 v(db0)+0
+
+    plot v(clk)+10 v(s4)+8 v(s3)+6 v(s2)+4 v(s1)+2 v(s0)+0
+    *plot v(clk)+10 v(qs4)+8 v(qs3)+6 v(qs2)+4 v(qs1)+2 v(qs0)+0
+
+    plot v(clk)+2 v(c5)
+    plot v(clk)+2 v(cout)
+
+
+.endc

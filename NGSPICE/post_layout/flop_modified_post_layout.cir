@@ -1,0 +1,131 @@
+Singular C2MOS Characterisation
+
+** NOTE TO SELF : Due to Cgd coupling, q is being bumped above 1.8V to around 2V on the non-sampling egde
+** Shdn't technically be a problem cuz it willl reflush on next egde + buffers everywhere, but to be kept in mind
+
+
+.include TSMC_180nm.txt
+.param lambda=0.09u
+.global gnd vdd
+
+VDD vdd gnd 1.8V
+
+Vclk clk gnd pwl(
+    + 0ns       0V
+    + 5.00ns    0V
+    + 5.05ns    1.8V
+    + 10.00ns   1.8V
+    + 10.05ns   0V
+    + 15.00ns   0V
+    + 15.05ns   1.8V
+    + 20.00ns   1.8V
+    + 20.05ns   0V
+    + 25.00ns   0V
+)
+
+
+Vd d gnd  pwl(
+    + 0ns       0V
+    + 1ns       0V
+    + 1.05ns    1.8V
+    + 7.95ns    1.8V
+    + 8ns       0V
+)
+
+
+.subckt inv out in vdd gnd width_P={8*lambda} width_N={4*lambda}
+
+    M1      out       in       gnd     gnd  CMOSN   W={width_N}   L={2*lambda}
+    + AS={5*width_N*lambda} PS={10*lambda+2*width_N} AD={5*width_N*lambda} PD={10*lambda+2*width_N}
+    M2      out       in       vdd     vdd  CMOSP   W={width_P}   L={2*lambda}
+    + AS={5*width_P*lambda} PS={10*lambda+2*width_P} AD={5*width_P*lambda} PD={10*lambda+2*width_P}
+
+.ends inv
+
+* SPICE3 file created from d_flop_modified.ext - technology: scmos
+
+M1000 Vdd clk clk_bar Vdd CMOSP w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0.405p ps=2.7u
+M1001 d_bar clk intermediate1 Vdd CMOSP w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0.405p ps=2.25u
+M1002 intermediate2 d gnd Gnd CMOSN w=0.9u l=0.18u
++  ad=0.2025p pd=1.35u as=0.405p ps=2.7u
+M1003 intermediate1 d Vdd Vdd CMOSP w=1.8u l=0.18u
++  ad=0.405p pd=2.25u as=0.81p ps=4.5u
+M1004 q q_barr gnd Gnd CMOSN w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0.405p ps=2.7u
+M1005 q q_barr Vdd Vdd CMOSP w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0.81p ps=4.5u
+M1006 intermediate4 d_bar gnd Gnd CMOSN w=0.9u l=0.18u
++  ad=0.2025p pd=1.35u as=0.405p ps=2.7u
+M1007 intermediate3 d_bar Vdd Vdd CMOSP w=1.8u l=0.18u
++  ad=0.405p pd=2.25u as=0.81p ps=4.5u
+M1008 q_temp clk intermediate4 Gnd CMOSN w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0.2025p ps=1.35u
+M1009 q_temp clk_bar intermediate3 Vdd CMOSP w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0.405p ps=2.25u
+M1010 q_barr q_temp gnd Gnd CMOSN w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0.405p ps=2.7u
+M1011 gnd clk clk_bar Gnd CMOSN w=0.45u l=0.18u
++  ad=0.2025p pd=1.8u as=0.2025p ps=1.8u
+M1012 q_barr q_temp Vdd Vdd CMOSP w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0.81p ps=4.5u
+M1013 d_bar clk_bar intermediate2 Gnd CMOSN w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0.2025p ps=1.35u
+
+C0 gnd clk_bar 0.64851f
+C1 clk clk_bar 0.48294f
+C2 Vdd q 0.17344f
+C3 gnd clk 0.10952f
+C4 d clk_bar 0.13828f
+C5 Vdd q_barr 0.35898f
+C6 Vdd d_bar 0.19344f
+C7 Vdd clk_bar 0.40731f
+C8 gnd q_barr 0.12501f
+C9 Vdd clk 0.24135f
+C10 gnd 0 0.6983f
+C11 q 0 0.10419f
+C12 q_barr 0 0.20204f
+C13 q_temp 0 0.28089f
+C14 clk_bar 0 1.80669f
+C15 d_bar 0 0.20631f
+C16 clk 0 1.60235f
+C17 d 0 0.39033f
+C18 Vdd 0 6.92928f
+
+
+** load- 
+
+x3 q_bar q vdd gnd inv width_P = {20*lambda} width_N = {10*lambda} 
+
+
+
+.control 
+
+    tran 0.01ns 30ns
+
+    set color0=white
+    set color1=black
+    set curplottitle = 'Nihaal 2025122007'
+
+    meas tran thold TRIG v(clk) VAL = {1.8*0.5} RISE = 1
+    + TARG v(clk_bar) VAL = {1.8*0.5} FALL = 1 
+
+    meas tran tsetup TRIG v(d) VAL = {1.8*0.5} RISE = 1
+    + TARG v(d_bar) VAL = {1.8*0.5} FALL = 1 
+
+    meas tran tclock_2_q TRIG v(clk) VAL = {1.8*0.5} RISE = 1
+    + TARG v(q) VAL = {1.8*0.5} RISE = 1 
+    
+    plot v(q) v(d)+3 v(clk)+6
+
+
+
+.endc
+
+.end
+
+
+
+
+

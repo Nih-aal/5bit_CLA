@@ -1,0 +1,67 @@
+timestamp 1764411374
+version 8.3
+tech scmos
+style TSMC0.18um(tsmc18)from:t11b
+scale 1000 1 9
+resistclasses 6700 7500 929000 929000 1 7700 7700 80 80 80 70 70 40
+node "intermediate4" 13 0 47 30 ndif 50 30 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "intermediate2" 13 0 24 30 ndif 50 30 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "gnd" 145 698.305 6 32 ndif 225 140 16 16 0 0 0 0 0 0 0 0 0 0 1112 564 0 0 0 0 0 0 0 0 0 0
+node "q" 44 104.192 97 30 ndif 50 30 100 50 0 0 0 0 0 0 0 0 0 0 196 106 0 0 0 0 0 0 0 0 0 0
+node "intermediate3" 30 0 47 52 pdif 0 0 100 50 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "intermediate1" 30 0 24 52 pdif 0 0 100 50 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "q_barr" 229 202.041 81 30 ndif 50 30 100 50 0 0 0 0 0 0 112 108 0 0 184 100 0 0 0 0 0 0 0 0 0 0
+node "q_temp" 229 280.885 54 30 ndif 50 30 100 50 0 0 0 0 0 0 112 108 0 0 228 122 0 0 0 0 0 0 0 0 0 0
+node "clk_bar" 231 1806.69 -1 32 ndif 25 20 50 30 0 0 0 0 0 0 114 114 0 0 401 222 1020 418 0 0 0 0 0 0 0 0
+node "d_bar" 229 206.31 31 30 ndif 50 30 100 50 0 0 0 0 0 0 112 108 0 0 184 100 0 0 0 0 0 0 0 0 0 0
+node "clk" 431 1602.35 -9 28 pc 0 0 0 0 0 0 0 0 0 0 230 230 0 0 173 108 835 344 0 0 0 0 0 0 0 0
+node "d" 186 390.333 18 41 pc 0 0 0 0 0 0 0 0 0 0 112 108 0 0 98 64 110 54 0 0 0 0 0 0 0 0
+node "Vdd" 2266 6929.28 -11 46 nw 25 20 450 230 6426 346 0 0 0 0 0 0 0 0 1332 670 0 0 0 0 0 0 0 0 0 0
+cap "Vdd" "q_temp" 29.2744
+cap "Vdd" "q_barr" 358.978
+cap "clk" "intermediate3" 0.0036842
+cap "clk" "clk_bar" 482.936
+cap "d" "clk_bar" 138.285
+cap "d_bar" "clk_bar" 29.5382
+cap "intermediate4" "gnd" 0.0850336
+cap "intermediate4" "q_temp" 0.0850336
+cap "clk" "intermediate2" 0.0368504
+cap "d_bar" "intermediate2" 0.0850336
+cap "intermediate3" "q_temp" 0.283445
+cap "clk" "intermediate1" 0.0759113
+cap "d_bar" "intermediate1" 0.283445
+cap "clk_bar" "gnd" 648.511
+cap "clk_bar" "q_temp" 13.4179
+cap "Vdd" "intermediate3" 0.283445
+cap "gnd" "intermediate2" 0.0850336
+cap "Vdd" "clk_bar" 407.313
+cap "d" "clk" 50.9336
+cap "clk" "d_bar" 28.7475
+cap "Vdd" "intermediate1" 0.283445
+cap "clk" "gnd" 109.524
+cap "d" "gnd" 83.4653
+cap "clk" "q_temp" 1.21439
+cap "d_bar" "gnd" 83.5984
+cap "clk" "Vdd" 241.346
+cap "d" "Vdd" 20.835
+cap "Vdd" "d_bar" 193.436
+cap "q" "gnd" 41.4081
+cap "q_temp" "gnd" 42.2244
+cap "q" "q_barr" 59.4249
+cap "Vdd" "q" 173.439
+cap "gnd" "q_barr" 125.006
+cap "q_temp" "q_barr" 59.4249
+fet nfet 95 30 96 31 20 24 "Gnd!" "q_barr" 4 0 "gnd" 10 50,30 "q" 10 50,30
+fet nfet 79 30 80 31 20 24 "Gnd!" "q_temp" 4 0 "gnd" 10 50,30 "q_barr" 10 50,30
+fet nfet 52 30 53 31 20 24 "Gnd!" "clk" 4 0 "intermediate4" 10 25,15 "q_temp" 10 50,30
+fet nfet 45 30 46 31 20 24 "Gnd!" "d_bar" 4 0 "gnd" 10 50,30 "intermediate4" 10 25,15
+fet nfet 29 30 30 31 20 24 "Gnd!" "clk_bar" 4 0 "intermediate2" 10 25,15 "d_bar" 10 50,30
+fet nfet 22 30 23 31 20 24 "Gnd!" "d" 4 0 "gnd" 10 50,30 "intermediate2" 10 25,15
+fet nfet 4 32 5 33 10 14 "Gnd!" "clk" 4 0 "clk_bar" 5 25,20 "gnd" 5 25,20
+fet pfet 95 52 96 53 40 44 "Vdd" "q_barr" 4 0 "Vdd" 20 100,50 "q" 20 100,50
+fet pfet 79 52 80 53 40 44 "Vdd" "q_temp" 4 0 "Vdd" 20 100,50 "q_barr" 20 100,50
+fet pfet 52 52 53 53 40 44 "Vdd" "clk_bar" 4 0 "intermediate3" 20 50,25 "q_temp" 20 100,50
+fet pfet 45 52 46 53 40 44 "Vdd" "d_bar" 4 0 "Vdd" 20 100,50 "intermediate3" 20 50,25
+fet pfet 29 52 30 53 40 44 "Vdd" "clk" 4 0 "intermediate1" 20 50,25 "d_bar" 20 100,50
+fet pfet 22 52 23 53 40 44 "Vdd" "d" 4 0 "Vdd" 20 100,50 "intermediate1" 20 50,25
+fet pfet 4 57 5 58 20 24 "Vdd" "clk" 4 0 "clk_bar" 10 50,30 "Vdd" 10 50,30

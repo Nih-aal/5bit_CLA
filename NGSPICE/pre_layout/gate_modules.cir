@@ -1,0 +1,119 @@
+.subckt inv out in vdd gnd width_P={8*lambda} width_N={4*lambda}
+
+    M1      out       in       gnd     gnd  CMOSN   W={width_N}   L={2*lambda}
+    + AS={5*width_N*lambda} PS={10*lambda+2*width_N} AD={5*width_N*lambda} PD={10*lambda+2*width_N}
+    M2      out       in       vdd     vdd  CMOSP   W={width_P}   L={2*lambda}
+    + AS={5*width_P*lambda} PS={10*lambda+2*width_P} AD={5*width_P*lambda} PD={10*lambda+2*width_P}
+
+.ends inv
+
+** c2mos positive triggered d flop
+
+.subckt d_flop q d clk clk_bar vdd gnd
+
+    .param width_P= {20*lambda}
+    .param width_N= {10*lambda}
+    
+    ** negative latch l1 :-
+    
+    M1      intermediate1       d       vdd     vdd  CMOSP   W={width_P}   L={2*lambda}
+    + AS={5*width_P*lambda} PS={10*lambda+2*width_P} AD={5*width_P*lambda} PD={10*lambda+2*width_P}
+
+    M2      d_bar       clk       intermediate1     vdd  CMOSP   W={width_P}   L={2*lambda}
+    + AS={5*width_P*lambda} PS={10*lambda+2*width_P} AD={5*width_P*lambda} PD={10*lambda+2*width_P}
+
+    M3      d_bar       clk_bar       intermediate2     gnd  CMOSN   W={width_N}   L={2*lambda}
+    + AS={5*width_N*lambda} PS={10*lambda+2*width_N} AD={5*width_N*lambda} PD={10*lambda+2*width_N}
+
+    M4      intermediate2       d       gnd     gnd  CMOSN   W={width_N}   L={2*lambda}
+    + AS={5*width_N*lambda} PS={10*lambda+2*width_N} AD={5*width_N*lambda} PD={10*lambda+2*width_N}
+
+    ** postive latch l2 :-
+
+    M5      intermediate3       d_bar       vdd     vdd  CMOSP   W={width_P}   L={2*lambda}
+    + AS={5*width_P*lambda} PS={10*lambda+2*width_P} AD={5*width_P*lambda} PD={10*lambda+2*width_P}
+
+    M6      q_temp       clk_bar       intermediate3     vdd  CMOSP   W={width_P}   L={2*lambda}
+    + AS={5*width_P*lambda} PS={10*lambda+2*width_P} AD={5*width_P*lambda} PD={10*lambda+2*width_P}
+
+    M7      q_temp       clk       intermediate4     gnd  CMOSN   W={width_N}   L={2*lambda}
+    + AS={5*width_N*lambda} PS={10*lambda+2*width_N} AD={5*width_N*lambda} PD={10*lambda+2*width_N}
+
+    M8      intermediate4       d_bar       gnd     gnd  CMOSN   W={width_N}   L={2*lambda}
+    + AS={5*width_N*lambda} PS={10*lambda+2*width_N} AD={5*width_N*lambda} PD={10*lambda+2*width_N}
+
+    ** buffer :-
+
+    x_buffer1 q_barr q_temp vdd gnd inv width_P = {20*lambda} width_N = {10*lambda}
+    x_buffer2 q q_barr vdd gnd inv width_P = {20*lambda} width_N = {10*lambda}
+
+.ends d_flop
+
+
+.subckt nand out a b vdd gnd width_P={6*lambda} width_N={6*lambda}
+
+    M1      i1       a       gnd     gnd  CMOSN   W={width_N}   L={2*lambda}
+    + AS={5*width_N*lambda} PS={10*lambda+2*width_N} AD={5*width_N*lambda} PD={10*lambda+2*width_N}
+    M2      out       b       i1     gnd  CMOSN   W={width_N}   L={2*lambda}
+    + AS={5*width_N*lambda} PS={10*lambda+2*width_N} AD={5*width_N*lambda} PD={10*lambda+2*width_N}
+
+    M3      out       a       vdd     vdd  CMOSP   W={width_P}   L={2*lambda}
+    + AS={5*width_P*lambda} PS={10*lambda+2*width_P} AD={5*width_P*lambda} PD={10*lambda+2*width_P}
+    M4      out       b       vdd     vdd  CMOSP   W={width_P}   L={2*lambda}
+    + AS={5*width_P*lambda} PS={10*lambda+2*width_P} AD={5*width_P*lambda} PD={10*lambda+2*width_P}
+
+
+.ends nand
+
+.subckt nor out a b vdd gnd width_P={12*lambda} width_N={3*lambda} 
+
+    M1      out       a       gnd     gnd  CMOSN   W={width_N}   L={2*lambda}
+    + AS={5*width_N*lambda} PS={10*lambda+2*width_N} AD={5*width_N*lambda} PD={10*lambda+2*width_N}
+    M2      out       b       gnd     gnd  CMOSN   W={width_N}   L={2*lambda}
+    + AS={5*width_N*lambda} PS={10*lambda+2*width_N} AD={5*width_N*lambda} PD={10*lambda+2*width_N}
+    
+    M3      out       b       in1     vdd  CMOSP   W={width_P}   L={2*lambda}
+    + AS={5*width_P*lambda} PS={10*lambda+2*width_P} AD={5*width_P*lambda} PD={10*lambda+2*width_P}
+    M4      in1       a       vdd     vdd  CMOSP   W={width_P}   L={2*lambda}
+    + AS={5*width_P*lambda} PS={10*lambda+2*width_P} AD={5*width_P*lambda} PD={10*lambda+2*width_P}
+
+.ends nor
+
+.subckt xor out a b vdd gnd w_unit = {3*lambda}
+
+    .param wn = {2*w_unit}
+    .param wp = {4*w_unit}
+
+    x_inva a_bar a  vdd gnd inv width_P={10*lambda} width_N={5*lambda}
+    x_invb b_bar b  vdd gnd inv width_P={10*lambda} width_N={5*lambda}
+
+    M1      out       a       i1     gnd  CMOSN   W={wn}   L={2*lambda}
+    + AS={5*wn*lambda} PS={10*lambda+2*wn} AD={5*wn*lambda} PD={10*lambda+2*wn}
+
+    M2      i1       b       gnd     gnd  CMOSN   W={wn}   L={2*lambda}
+    + AS={5*wn*lambda} PS={10*lambda+2*wn} AD={5*wn*lambda} PD={10*lambda+2*wn}
+
+    M3      i2       a_bar       gnd     gnd  CMOSN   W={wn}   L={2*lambda}
+    + AS={5*wn*lambda} PS={10*lambda+2*wn} AD={5*wn*lambda} PD={10*lambda+2*wn}
+
+    M4      out       b_bar       i2     gnd  CMOSN   W={wn}   L={2*lambda}
+    + AS={5*wn*lambda} PS={10*lambda+2*wn} AD={5*wn*lambda} PD={10*lambda+2*wn}
+    
+    M5      out       a_bar       i3     vdd  CMOSP   W={wp}   L={2*lambda}
+    + AS={5*wp*lambda} PS={10*lambda+2*wp} AD={5*wp*lambda} PD={10*lambda+2*wp}
+
+    M6      i3       b       vdd     vdd  CMOSP   W={wp}   L={2*lambda}
+    + AS={5*wp*lambda} PS={10*lambda+2*wp} AD={5*wp*lambda} PD={10*lambda+2*wp}
+
+    M7      out       b_bar       i4     vdd  CMOSP   W={wp}   L={2*lambda}
+    + AS={5*wp*lambda} PS={10*lambda+2*wp} AD={5*wp*lambda} PD={10*lambda+2*wp}
+
+    M8      i4       a       vdd     vdd  CMOSP   W={wp}   L={2*lambda}
+    + AS={5*wp*lambda} PS={10*lambda+2*wp} AD={5*wp*lambda} PD={10*lambda+2*wp}
+
+    
+
+.ends xor
+
+
+

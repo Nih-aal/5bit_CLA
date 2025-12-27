@@ -1,0 +1,50 @@
+OR test
+
+.include TSMC_180nm.txt
+.include "gate_modules.cir"
+.param lambda=0.09u
+.global gnd vdd
+
+VDD vdd gnd 1.8V
+
+VA a gnd pwl(
+    + 0ns       0V
+    + 5.00ns    0V
+    + 5.05ns    0V
+    + 10.00ns   0V
+    + 10.05ns   1.8V
+    + 15.00ns   1.8V
+    + 15.05ns   1.8V
+    + 20.00ns   1.8V
+)
+
+VB b gnd pwl(
+    + 0ns       0V
+    + 5.00ns    0V
+    + 5.05ns    1.8V
+    + 10.00ns   1.8V
+    + 10.05ns   0V
+    + 15.00ns   0V
+    + 15.05ns   1.8V
+    + 20.00ns   1.8V
+)
+
+
+x1 out a b vdd gnd nor
+
+.control 
+
+    tran 0.01ns 30ns
+
+    set color0=white
+    set color1=black
+    set curplottitle = 'Nihaal 2025122007'
+    
+    plot v(out) v(b)+3 v(a)+6
+
+
+
+.endc
+
+.end
+

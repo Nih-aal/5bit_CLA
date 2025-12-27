@@ -1,0 +1,74 @@
+OR test
+
+.include TSMC_180nm.txt
+.param lambda=0.09u
+.global gnd vdd
+
+VDD vdd gnd 1.8V
+
+VA a gnd pwl(
+    + 0ns       0V
+    + 5.00ns    0V
+    + 5.05ns    0V
+    + 10.00ns   0V
+    + 10.05ns   1.8V
+    + 15.00ns   1.8V
+    + 15.05ns   1.8V
+    + 20.00ns   1.8V
+)
+
+VB b gnd pwl(
+    + 0ns       0V
+    + 5.00ns    0V
+    + 5.05ns    1.8V
+    + 10.00ns   1.8V
+    + 10.05ns   0V
+    + 15.00ns   0V
+    + 15.05ns   1.8V
+    + 20.00ns   1.8V
+)
+
+
+* SPICE3 file created from nor.ext - technology: scmos
+
+* SPICE3 file created from nor.ext - technology: scmos
+
+M1000 a_7_n16# b a_7_0# vdd CMOSP w=1.08u l=0.18u
++  ad=0.486p pd=3.06u as=0.2916p ps=1.62u
+M1001 a_7_0# a vdd vdd CMOSP w=1.08u l=0.18u
++  ad=0.2916p pd=1.62u as=0.486p ps=3.06u
+M1002 a_7_n16# a gnd Gnd CMOSN w=0.36u l=0.18u
++  ad=97.2f pd=0.9u as=0.162p ps=1.62u
+M1003 gnd b a_7_n16# Gnd CMOSN w=0.36u l=0.18u
++  ad=0.162p pd=1.62u as=97.2f ps=0.9u
+M1004 out a_7_n16# vdd vdd CMOSP w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0.405p ps=2.7u
+M1005 out a_7_n16# gnd Gnd CMOSN w=0.45u l=0.18u
++  ad=0.2025p pd=1.8u as=0.2025p ps=1.8u
+
+C0 a_7_n16# vdd 0.15106f
+C1 b a 0.17241f
+C2 a_7_n16# gnd 0.19429f
+C3 gnd 0 0.17215f 
+C4 a_7_n16# 0 0.21762f 
+C5 b 0 0.14336f 
+C6 a 0 0.14336f 
+C7 vdd 0 1.57156f 
+
+
+.control 
+
+    tran 0.01ns 30ns
+
+    set color0=white
+    set color1=black
+    set curplottitle = 'Nihaal 2025122007'
+    
+    plot v(out) v(b)+3 v(a)+6
+
+
+
+.endc
+
+.end
+

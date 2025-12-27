@@ -1,0 +1,44 @@
+* SPICE3 file created from d_flop.ext - technology: scmos
+
+M1000 q_barr q_temp Gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0.405p ps=2.7u
+M1001 q_barr q_temp Vdd Vdd pfet w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0.81p ps=4.5u
+M1002 intermediate2 d Gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.2025p pd=1.35u as=0.405p ps=2.7u
+M1003 intermediate4 d_bar Gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.2025p pd=1.35u as=0.405p ps=2.7u
+M1004 d_bar clk intermediate1 Vdd pfet w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0.405p ps=2.25u
+M1005 q_temp clk_bar intermediate3 Vdd pfet w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0.405p ps=2.25u
+M1006 q q_barr Vdd Vdd pfet w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0.81p ps=4.5u
+M1007 d_bar clk_bar intermediate2 Gnd nfet w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0.2025p ps=1.35u
+M1008 q_temp clk intermediate4 Gnd nfet w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0.2025p ps=1.35u
+M1009 intermediate1 d Vdd Vdd pfet w=1.8u l=0.18u
++  ad=0.405p pd=2.25u as=0.81p ps=4.5u
+M1010 intermediate3 d_bar Vdd Vdd pfet w=1.8u l=0.18u
++  ad=0.405p pd=2.25u as=0.81p ps=4.5u
+M1011 q q_barr Gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0.405p ps=2.7u
+C0 Gnd q_barr 0.12501f
+C1 Gnd clk_bar 0.29065f
+C2 q_barr Vdd 0.35898f
+C3 clk_bar Vdd 0.34938f
+C4 Gnd clk 0.12923f
+C5 clk clk_bar 0.41615f
+C6 clk Vdd 0.20926f
+C7 d_bar Vdd 0.19344f
+C8 q Vdd 0.17344f
+C9 Gnd 0 0.65162f **FLOATING
+C10 q 0 0.10419f **FLOATING
+C11 q_barr 0 0.20204f **FLOATING
+C12 q_temp 0 0.28089f **FLOATING
+C13 clk_bar 0 1.64988f **FLOATING
+C14 d_bar 0 0.20631f **FLOATING
+C15 clk 0 1.23722f **FLOATING
+C16 d 0 0.18779f **FLOATING
+C17 Vdd 0 5.46221f **FLOATING

@@ -1,0 +1,44 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Tue Dec  2 07:33:28 2025
+[*]
+[dumpfile] "/home/nihaal/Documents/THE_GRAND_PROJECT/VERILOG/cla_5bit.vcd"
+[dumpfile_mtime] "Tue Dec  2 07:28:35 2025"
+[dumpfile_size] 4513
+[savefile] "/home/nihaal/Documents/THE_GRAND_PROJECT/VERILOG/GTK/cla_output.gtkw"
+[timestart] 0
+[size] 1000 600
+[pos] -1640 254
+*-15.245080 55000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] testbench.
+[sst_width] 278
+[signals_width] 78
+[sst_expanded] 1
+[sst_vpaned_height] 157
+@28
+testbench.clk
+@c00028
+testbench.a[4:0]
+@28
+(0)testbench.a[4:0]
+(1)testbench.a[4:0]
+(2)testbench.a[4:0]
+(3)testbench.a[4:0]
+(4)testbench.a[4:0]
+@1401208
+-group_end
+@c00028
+testbench.b[4:0]
+@28
+(0)testbench.b[4:0]
+(1)testbench.b[4:0]
+(2)testbench.b[4:0]
+(3)testbench.b[4:0]
+(4)testbench.b[4:0]
+@1401208
+-group_end
+@28
+testbench.cout
+testbench.s[4:0]
+[pattern_trace] 1
+[pattern_trace] 0

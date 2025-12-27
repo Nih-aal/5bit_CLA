@@ -1,0 +1,255 @@
+CARRY test
+
+.include TSMC_180nm.txt
+.include "gate_modules.cir"
+.param lambda=0.09u
+.global gnd vdd
+
+VDD vdd gnd 1.8V
+
+******************************************************************
+* INPUT A [4:0] SEQUENCES
+******************************************************************
+
+* A4 Sequence: 0,0,0,0,1,1,0,1,1,0
+* High from 40-60ns, then 70-90ns
+VA4 a4 gnd PWL(
++ 0ns     0
++ 40ns    0     40.05ns 1.8
++ 60ns    1.8   60.05ns 0
++ 70ns    0     70.05ns 1.8
++ 90ns    1.8   90.05ns 0
+)
+
+* A3 Sequence: 0,0,0,1,1,0,1,0,1,1
+* High: 30-50, 60-70, 80-100+
+VA3 a3 gnd PWL(
++ 0ns     0
++ 30ns    0     30.05ns 1.8
++ 50ns    1.8   50.05ns 0
++ 60ns    0     60.05ns 1.8
++ 70ns    1.8   70.05ns 0
++ 80ns    0     80.05ns 1.8
+)
+
+* A2 Sequence: 0,0,0,1,1,1,1,0,1,0
+* High: 30-70, 80-90
+VA2 a2 gnd PWL(
++ 0ns     0
++ 30ns    0     30.05ns 1.8
++ 70ns    1.8   70.05ns 0
++ 80ns    0     80.05ns 1.8
++ 90ns    1.8   90.05ns 0
+)
+
+* A1 Sequence: 0,0,1,1,1,0,0,0,0,1
+* High: 20-50, 90-100+
+VA1 a1 gnd PWL(
++ 0ns     0
++ 20ns    0     20.05ns 1.8
++ 50ns    1.8   50.05ns 0
++ 90ns    0     90.05ns 1.8
+)
+
+* A0 Sequence: 0,1,1,1,1,1,1,0,0,0
+* High: 10-70
+VA0 a0 gnd PWL(
++ 0ns     0
++ 10ns    0     10.05ns 1.8
++ 70ns    1.8   70.05ns 0
+)
+
+
+******************************************************************
+* INPUT B [4:0] SEQUENCES
+******************************************************************
+
+* B4 Sequence: 0,0,0,0,0,0,0,1,0,0
+* High: 70-80
+VB4 b4 gnd PWL(
++ 0ns     0
++ 70ns    0     70.05ns 1.8
++ 80ns    1.8   80.05ns 0
+)
+
+* B3 Sequence: 0,0,0,0,0,1,0,0,0,1
+* High: 50-60, 90-100+
+VB3 b3 gnd PWL(
++ 0ns     0
++ 50ns    0     50.05ns 1.8
++ 60ns    1.8   60.05ns 0
++ 90ns    0     90.05ns 1.8
+)
+
+* B2 Sequence: 0,0,1,0,0,0,1,0,1,0
+* High: 20-30, 60-70, 80-90
+VB2 b2 gnd PWL(
++ 0ns     0
++ 20ns    0     20.05ns 1.8
++ 30ns    1.8   30.05ns 0
++ 60ns    0     60.05ns 1.8
++ 70ns    1.8   70.05ns 0
++ 80ns    0     80.05ns 1.8
++ 90ns    1.8   90.05ns 0
+)
+
+* B1 Sequence: 0,0,0,0,0,1,1,0,1,1
+* High: 50-70, 80-100+
+VB1 b1 gnd PWL(
++ 0ns     0
++ 50ns    0     50.05ns 1.8
++ 70ns    1.8   70.05ns 0
++ 80ns    0     80.05ns 1.8
+)
+
+* B0 Sequence: 0,1,1,1,1,0,1,0,1,0
+* High: 10-50, 60-70, 80-90
+VB0 b0 gnd PWL(
++ 0ns     0
++ 10ns    0     10.05ns 1.8
++ 50ns    1.8   50.05ns 0
++ 60ns    0     60.05ns 1.8
++ 70ns    1.8   70.05ns 0
++ 80ns    0     80.05ns 1.8
++ 90ns    1.8   90.05ns 0
+)
+
+
+
+x00 p0_bar a0 b0 vdd gnd nor
+x01 p1_bar a1 b1 vdd gnd nor
+x02 p2_bar a2 b2 vdd gnd nor
+x03 p3_bar a3 b3 vdd gnd nor
+x04 p4_bar a4 b4 vdd gnd nor
+
+x00b p0 p0_bar vdd gnd inv width_P = {10*lambda} width_N = {5*lambda}
+x01b p1 p1_bar vdd gnd inv width_P = {10*lambda} width_N = {5*lambda}
+x02b p2 p2_bar vdd gnd inv width_P = {10*lambda} width_N = {5*lambda}
+x03b p3 p3_bar vdd gnd inv width_P = {10*lambda} width_N = {5*lambda}
+x04b p4 p4_bar vdd gnd inv width_P = {10*lambda} width_N = {5*lambda}
+
+x10 g0_bar a0 b0 vdd gnd nand 
+x11 g1_bar a1 b1 vdd gnd nand 
+x12 g2_bar a2 b2 vdd gnd nand 
+x13 g3_bar a3 b3 vdd gnd nand 
+x14 g4_bar a4 b4 vdd gnd nand 
+
+x10b g0 g0_bar vdd gnd inv width_P = {10*lambda} width_N = {5*lambda}
+x11b g1 g1_bar vdd gnd inv width_P = {10*lambda} width_N = {5*lambda}
+x12b g2 g2_bar vdd gnd inv width_P = {10*lambda} width_N = {5*lambda}
+x13b g3 g3_bar vdd gnd inv width_P = {10*lambda} width_N = {5*lambda}
+x14b g4 g4_bar vdd gnd inv width_P = {10*lambda} width_N = {5*lambda}
+
+
+* SPICE3 file created from c5.ext - technology: scmos
+
+M1000 a_63_0# g3 a_47_0# vdd CMOSP w=2.7u l=0.18u
++  ad=0.729p pd=3.24u as=1.215p ps=6.3u
+M1001 gnd g3 a_55_n27# Gnd CMOSN w=1.35u l=0.18u
++  ad=0.3645p pd=1.89u as=0.6075p ps=3.6u
+M1002 a_23_0# p2 vdd vdd CMOSP w=2.7u l=0.18u
++  ad=1.215p pd=6.3u as=0.729p ps=3.24u
+M1003 gnd g1 a_15_n27# Gnd CMOSN w=1.35u l=0.18u
++  ad=0.3645p pd=1.89u as=0.6075p ps=3.6u
+M1004 a_23_0# g1 a_7_0# vdd CMOSP w=2.7u l=0.18u
++  ad=0.729p pd=3.24u as=1.215p ps=6.3u
+M1005 a_63_n27# p4 a_55_n27# Gnd CMOSN w=1.35u l=0.18u
++  ad=0.6075p pd=3.6u as=0.3645p ps=1.89u
+M1006 a_23_n27# p2 a_15_n27# Gnd CMOSN w=1.35u l=0.18u
++  ad=0.6075p pd=3.6u as=0.3645p ps=1.89u
+M1007 vdd p3 a_47_0# vdd CMOSP w=2.7u l=0.18u
++  ad=0.729p pd=3.24u as=0.729p ps=3.24u
+M1008 c5 a_63_n27# gnd Gnd CMOSN w=0.45u l=0.18u
++  ad=0.2025p pd=1.8u as=0.2025p ps=1.8u
+M1009 a_23_n27# g2 gnd Gnd CMOSN w=1.35u l=0.18u
++  ad=0.3645p pd=1.89u as=0.3645p ps=1.89u
+M1010 a_63_n27# g4 gnd Gnd CMOSN w=1.35u l=0.18u
++  ad=0.6075p pd=3.6u as=0.3645p ps=1.89u
+M1011 vdd p1 a_7_0# vdd CMOSP w=2.7u l=0.18u
++  ad=0.729p pd=3.24u as=0.729p ps=3.24u
+M1012 a_7_0# g0 vdd vdd CMOSP w=2.7u l=0.18u
++  ad=0.729p pd=3.24u as=1.215p ps=6.3u
+M1013 a_63_n27# g4 a_63_0# vdd CMOSP w=2.7u l=0.18u
++  ad=1.215p pd=6.3u as=0.729p ps=3.24u
+M1014 a_47_0# g2 a_23_0# vdd CMOSP w=2.7u l=0.18u
++  ad=0.729p pd=3.24u as=0.729p ps=3.24u
+M1015 a_7_n27# g0 gnd Gnd CMOSN w=1.35u l=0.18u
++  ad=0.3645p pd=1.89u as=0.6075p ps=3.6u
+M1016 a_15_n27# p1 a_7_n27# Gnd CMOSN w=1.35u l=0.18u
++  ad=0.3645p pd=1.89u as=0.3645p ps=1.89u
+M1017 a_55_n27# p3 a_23_n27# Gnd CMOSN w=1.35u l=0.18u
++  ad=0.3645p pd=1.89u as=0.3645p ps=1.89u
+M1018 a_63_0# p4 vdd vdd CMOSP w=2.7u l=0.18u
++  ad=1.215p pd=6.3u as=0.729p ps=3.24u
+M1019 c5 a_63_n27# vdd vdd CMOSP w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0.405p ps=2.7u
+
+C0 gnd a_15_n27# 0.24747f
+C1 p2 p1 0.17241f
+C2 a_63_n27# gnd 0.34149f
+C3 a_23_n27# gnd 0.11723f
+C4 vdd a_7_0# 0.51509f
+C5 vdd a_23_0# 0.2885f
+C6 p3 p4 0.17241f
+C7 a_47_0# a_23_0# 0.16533f
+C8 gnd a_55_n27# 0.36096f
+C9 a_23_n27# a_15_n27# 0.13036f
+C10 g0 p1 0.17241f
+C11 a_63_n27# vdd 0.26964f
+C12 a_63_n27# a_47_0# 0.12374f
+C13 vdd a_47_0# 0.20553f
+C14 a_63_n27# a_55_n27# 0.15677f
+C15 a_23_n27# a_55_n27# 0.15472f
+C16 g1 g2 0.17241f
+C17 a_63_n27# a_63_0# 0.16546f
+C18 vdd a_63_0# 0.2885f
+C19 g3 g4 0.17241f
+C20 a_23_0# a_7_0# 0.10167f
+C21 a_47_0# a_63_0# 0.10167f
+C22 g2 p3 0.17241f
+C23 gnd 0 0.38193f 
+C24 c5 0 0.10911f 
+C25 a_63_n27# 0 0.32342f 
+C26 g4 0 0.15133f 
+C27 g3 0 0.15133f 
+C28 p4 0 0.15133f 
+C29 g1 0 0.15133f 
+C30 p2 0 0.15133f 
+C31 g0 0 0.15133f
+C32 vdd 0 6.05414f 
+
+
+
+.control 
+
+    tran 0.01ns 120ns
+
+    set color0=white
+    set color1=black
+    set curplottitle = 'Nihaal 2025122007'
+    
+    
+    plot  v(a4)+8  v(a3)+6  v(a2)+4  v(a1)+2  v(a0)+0 
+    plot  v(b4)+8 v(b3)+6 v(b2)+4 v(b1)+2 v(b0)+0
+
+    *plot v(c5)+8 v(c4)+6 v(c3)+4 v(c2)+2 v(c1)+0
+
+    plot v(c5)
+
+    *meas tran tdelay TRIG v(b4) VAL = {1.8*0.5} FALL = 1
+    *+ TARG v(c5) VAL = {1.8*0.5} FALL = 1 
+
+
+    * Plot all P (NOR outputs) stacked
+    *plot  v(p4)+8  v(p3)+6  v(p2)+4  v(p1)+2  v(p0)+0
+
+    * Plot all G (NAND outputs) stacked
+    *plot  v(g4)+8  v(g3)+6  v(g2)+4  v(g1)+2  v(g0)+0
+
+
+
+
+.endc
+
+.end
+

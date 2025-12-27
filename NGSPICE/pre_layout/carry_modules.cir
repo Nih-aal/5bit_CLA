@@ -1,0 +1,261 @@
+
+
+.subckt c5_pd out p4c p3c p2c p1c g0c g1c g2c g3c g4c gnd w_ = {5*lambda}
+
+    ** line1
+
+    M1      i1       g0c       gnd     gnd  CMOSN   W={5*w_}   L={2*lambda}
+    + AS={5*5*w_*lambda} PS={10*lambda+2*5*w_} AD={5*5*w_*lambda} PD={10*lambda+2*5*w_}
+
+    M2      i2       p1c       i1     gnd  CMOSN   W={5*w_}   L={2*lambda}
+    + AS={5*5*w_*lambda} PS={10*lambda+2*5*w_} AD={5*5*w_*lambda} PD={10*lambda+2*5*w_}
+
+    M3      i3       p2c       i2     gnd  CMOSN   W={5*w_}   L={2*lambda}
+    + AS={5*5*w_*lambda} PS={10*lambda+2*5*w_} AD={5*5*w_*lambda} PD={10*lambda+2*5*w_}
+
+    M4      i4       p3c       i3     gnd  CMOSN   W={5*w_}   L={2*lambda}
+    + AS={5*5*w_*lambda} PS={10*lambda+2*5*w_} AD={5*5*w_*lambda} PD={10*lambda+2*5*w_}
+
+    M5      out       p4c       i4     gnd  CMOSN   W={5*w_}   L={2*lambda}
+    + AS={5*5*w_*lambda} PS={10*lambda+2*5*w_} AD={5*5*w_*lambda} PD={10*lambda+2*5*w_}
+
+    ** other
+
+    M6      i2       g1c       gnd     gnd  CMOSN   W={5*w_}   L={2*lambda}
+    + AS={5*5*w_*lambda} PS={10*lambda+2*5*w_} AD={5*5*w_*lambda} PD={10*lambda+2*5*w_}
+
+    M7      i3       g2c       gnd     gnd  CMOSN   W={5*w_}   L={2*lambda}
+    + AS={5*5*w_*lambda} PS={10*lambda+2*5*w_} AD={5*5*w_*lambda} PD={10*lambda+2*5*w_}
+
+    M8      i4       g3c       gnd     gnd  CMOSN   W={5*w_}   L={2*lambda}
+    + AS={5*5*w_*lambda} PS={10*lambda+2*5*w_} AD={5*5*w_*lambda} PD={10*lambda+2*5*w_}
+
+    M9      out       g4c       gnd     gnd  CMOSN   W={5*w_}   L={2*lambda}
+    + AS={5*5*w_*lambda} PS={10*lambda+2*5*w_} AD={5*5*w_*lambda} PD={10*lambda+2*5*w_}
+
+
+.ends c5_pd
+
+.subckt c5_pu out p4c p3c p2c p1c g0c g1c g2c g3c g4c vdd w_ = {5*lambda}
+
+    .param w1 = {2*w_}
+
+    M1      i1p      g0c       vdd     vdd  CMOSP   W={5*w1}   L={2*lambda}
+    + AS={5*5*w1*lambda} PS={10*lambda+2*5*w1} AD={5*5*w1*lambda} PD={10*lambda+2*5*w1}
+
+    M2      i1p      p1c       vdd     vdd  CMOSP   W={5*w1}   L={2*lambda}
+    + AS={5*5*w1*lambda} PS={10*lambda+2*5*w1} AD={5*5*w1*lambda} PD={10*lambda+2*5*w1}
+
+    M6      i2p      g1c       i1p     vdd  CMOSP   W={5*w1}   L={2*lambda}
+    + AS={5*5*w1*lambda} PS={10*lambda+2*5*w1} AD={5*5*w1*lambda} PD={10*lambda+2*5*w1}
+
+    M3      i2p      p2c       vdd     vdd  CMOSP   W={5*w1}   L={2*lambda}
+    + AS={5*5*w1*lambda} PS={10*lambda+2*5*w1} AD={5*5*w1*lambda} PD={10*lambda+2*5*w1}
+
+    M7      i3p      g2c       i2p     vdd  CMOSP   W={5*w1}   L={2*lambda}
+    + AS={5*5*w1*lambda} PS={10*lambda+2*5*w1} AD={5*5*w1*lambda} PD={10*lambda+2*5*w1}
+
+    M4      i3p      p3c       vdd     vdd  CMOSP   W={5*w1}   L={2*lambda}
+    + AS={5*5*w1*lambda} PS={10*lambda+2*5*w1} AD={5*5*w1*lambda} PD={10*lambda+2*5*w1}
+
+    M8      i4p      g3c       i3p     vdd  CMOSP   W={5*w1}   L={2*lambda}
+    + AS={5*5*w1*lambda} PS={10*lambda+2*5*w1} AD={5*5*w1*lambda} PD={10*lambda+2*5*w1}
+
+    M5      i4p      p4c       vdd     vdd  CMOSP   W={5*w1}   L={2*lambda}
+    + AS={5*5*w1*lambda} PS={10*lambda+2*5*w1} AD={5*5*w1*lambda} PD={10*lambda+2*5*w1}
+
+    M9      out      g4c       i4p     vdd  CMOSP   W={5*w1}   L={2*lambda}
+    + AS={5*5*w1*lambda} PS={10*lambda+2*5*w1} AD={5*5*w1*lambda} PD={10*lambda+2*5*w1}
+
+.ends c5_pu
+
+
+.subckt c5_total c5 p4c p3c p2c p1c g0c g1c g2c g3c g4c vdd gnd w_unit = {5*lambda}
+
+    xpd c5 p4c p3c p2c p1c g0c g1c g2c g3c g4c gnd c5_pd w_={w_unit} 
+    xpu c5 p4c p3c p2c p1c g0c g1c g2c g3c g4c vdd c5_pu w_={w_unit}
+
+
+.ends c5_total
+
+*********************
+
+.subckt c4_pd out p3c p2c p1c g0c g1c g2c g3c gnd w_ = {5*lambda}
+
+    ** line1
+
+    M1      i1       g0c       gnd     gnd  CMOSN   W={4*w_}   L={2*lambda}
+    + AS={5*4*w_*lambda} PS={10*lambda+2*4*w_} AD={5*4*w_*lambda} PD={10*lambda+2*4*w_}
+
+    M2      i2       p1c       i1     gnd  CMOSN   W={4*w_}   L={2*lambda}
+    + AS={5*4*w_*lambda} PS={10*lambda+2*4*w_} AD={5*4*w_*lambda} PD={10*lambda+2*4*w_}
+
+    M3      i3       p2c       i2     gnd  CMOSN   W={4*w_}   L={2*lambda}
+    + AS={5*4*w_*lambda} PS={10*lambda+2*4*w_} AD={5*4*w_*lambda} PD={10*lambda+2*4*w_}
+
+    M4      out      p3c       i3     gnd  CMOSN   W={4*w_}   L={2*lambda}
+    + AS={5*4*w_*lambda} PS={10*lambda+2*4*w_} AD={5*4*w_*lambda} PD={10*lambda+2*4*w_}
+
+    ** other
+
+    M5      i2       g1c       gnd     gnd  CMOSN   W={4*w_}   L={2*lambda}
+    + AS={5*4*w_*lambda} PS={10*lambda+2*4*w_} AD={5*4*w_*lambda} PD={10*lambda+2*4*w_}
+
+    M6      i3       g2c       gnd     gnd  CMOSN   W={4*w_}   L={2*lambda}
+    + AS={5*4*w_*lambda} PS={10*lambda+2*4*w_} AD={5*4*w_*lambda} PD={10*lambda+2*4*w_}
+
+    M7      out      g3c       gnd     gnd  CMOSN   W={4*w_}   L={2*lambda}
+    + AS={5*4*w_*lambda} PS={10*lambda+2*4*w_} AD={5*4*w_*lambda} PD={10*lambda+2*4*w_}
+
+.ends c4_pd
+
+.subckt c4_pu out p3c p2c p1c g0c g1c g2c g3c vdd w_ = {5*lambda}
+    
+    .param w1 = {2*w_}
+
+    M1      i1p      g0c       vdd     vdd  CMOSP   W={4*w1}   L={2*lambda}
+    + AS={5*4*w1*lambda} PS={10*lambda+2*4*w1} AD={5*4*w1*lambda} PD={10*lambda+2*4*w1}
+
+    M2      i1p      p1c       vdd     vdd  CMOSP   W={4*w1}   L={2*lambda}
+    + AS={5*4*w1*lambda} PS={10*lambda+2*4*w1} AD={5*4*w1*lambda} PD={10*lambda+2*4*w1}
+
+    M5      i2p      g1c       i1p     vdd  CMOSP   W={4*w1}   L={2*lambda}
+    + AS={5*4*w1*lambda} PS={10*lambda+2*4*w1} AD={5*4*w1*lambda} PD={10*lambda+2*4*w1}
+
+    M3      i2p      p2c       vdd     vdd  CMOSP   W={4*w1}   L={2*lambda}
+    + AS={5*4*w1*lambda} PS={10*lambda+2*4*w1} AD={5*4*w1*lambda} PD={10*lambda+2*4*w1}
+
+    M6      i3p      g2c       i2p     vdd  CMOSP   W={4*w1}   L={2*lambda}
+    + AS={5*4*w1*lambda} PS={10*lambda+2*4*w1} AD={5*4*w1*lambda} PD={10*lambda+2*4*w1}
+
+    M4      i3p      p3c       vdd     vdd  CMOSP   W={4*w1}   L={2*lambda}
+    + AS={5*4*w1*lambda} PS={10*lambda+2*4*w1} AD={5*4*w1*lambda} PD={10*lambda+2*4*w1}
+
+    M7      out      g3c       i3p     vdd  CMOSP   W={4*w1}   L={2*lambda}
+    + AS={5*4*w1*lambda} PS={10*lambda+2*4*w1} AD={5*4*w1*lambda} PD={10*lambda+2*4*w1}
+
+.ends c4_pu
+
+
+.subckt c4_total c4 p3c p2c p1c g0c g1c g2c g3c vdd gnd  w_unit={5*lambda}
+
+    xpd  c4  p3c p2c p1c g0c  g1c g2c g3c  gnd   c4_pd   w_={w_unit}
+    xpu  c4  p3c p2c p1c g0c  g1c g2c g3c  vdd   c4_pu   w_={w_unit}
+
+.ends c4_total
+
+
+****************
+
+
+.subckt c3_pd out p2c p1c g0c g1c g2c gnd w_ = {5*lambda}
+
+    ** line1 
+
+    M1      i1       g0c       gnd     gnd  CMOSN   W={3*w_}   L={2*lambda}
+    + AS={5*3*w_*lambda} PS={10*lambda+2*3*w_} AD={5*3*w_*lambda} PD={10*lambda+2*3*w_}
+
+    M2      i2       p1c       i1      gnd  CMOSN   W={3*w_}   L={2*lambda}
+    + AS={5*3*w_*lambda} PS={10*lambda+2*3*w_} AD={5*3*w_*lambda} PD={10*lambda+2*3*w_}
+
+    M3      out      p2c       i2      gnd  CMOSN   W={3*w_}   L={2*lambda}
+    + AS={5*3*w_*lambda} PS={10*lambda+2*3*w_} AD={5*3*w_*lambda} PD={10*lambda+2*3*w_}
+
+    ** other  
+
+    M4      i2       g1c       gnd     gnd  CMOSN   W={3*w_}   L={2*lambda}
+    + AS={5*3*w_*lambda} PS={10*lambda+2*3*w_} AD={5*3*w_*lambda} PD={10*lambda+2*3*w_}
+
+    M5      out      g2c       gnd     gnd  CMOSN   W={3*w_}   L={2*lambda}
+    + AS={5*3*w_*lambda} PS={10*lambda+2*3*w_} AD={5*3*w_*lambda} PD={10*lambda+2*3*w_}
+
+.ends c3_pd
+
+.subckt c3_pu out p2c p1c g0c g1c g2c vdd w_ = {5*lambda}
+
+    .param w1 = {2*w_}
+
+    M1      i1p      g0c       vdd     vdd  CMOSP   W={3*w1}   L={2*lambda}
+    + AS={5*3*w1*lambda} PS={10*lambda+2*3*w1} AD={5*3*w1*lambda} PD={10*lambda+2*3*w1}
+
+    M2      i1p      p1c       vdd     vdd  CMOSP   W={3*w1}   L={2*lambda}
+    + AS={5*3*w1*lambda} PS={10*lambda+2*3*w1} AD={5*3*w1*lambda} PD={10*lambda+2*3*w1}
+
+    M4      i2p      g1c       i1p     vdd  CMOSP   W={3*w1}   L={2*lambda}
+    + AS={5*3*w1*lambda} PS={10*lambda+2*3*w1} AD={5*3*w1*lambda} PD={10*lambda+2*3*w1}
+
+    M3      i2p      p2c       vdd     vdd  CMOSP   W={3*w1}   L={2*lambda}
+    + AS={5*3*w1*lambda} PS={10*lambda+2*3*w1} AD={5*3*w1*lambda} PD={10*lambda+2*3*w1}
+
+    M5      out      g2c       i2p     vdd  CMOSP   W={3*w1}   L={2*lambda}
+    + AS={5*3*w1*lambda} PS={10*lambda+2*3*w1} AD={5*3*w1*lambda} PD={10*lambda+2*3*w1}
+
+.ends c3_pu
+
+
+.subckt c3_total c3 p2c p1c g0c g1c g2c vdd gnd w_unit={5*lambda}
+
+    xpd  c3  p2c p1c g0c g1c g2c  gnd   c3_pd   w_={w_unit}
+    xpu  c3  p2c p1c g0c g1c g2c  vdd   c3_pu   w_={w_unit}
+
+.ends c3_total
+
+*************
+
+.subckt c2_pd out p1c g0c g1c gnd w_ = {5*lambda}
+
+    ** line1
+
+    M1      i1       g0c       gnd     gnd  CMOSN   W={2*w_}   L={2*lambda}
+    + AS={5*2*w_*lambda} PS={10*lambda+2*2*w_} AD={5*2*w_*lambda} PD={10*lambda+2*2*w_}
+
+    M2      out      p1c       i1      gnd  CMOSN   W={2*w_}   L={2*lambda}
+    + AS={5*2*w_*lambda} PS={10*lambda+2*2*w_} AD={5*2*w_*lambda} PD={10*lambda+2*2*w_}
+
+    ** other
+
+    M3      out      g1c       gnd     gnd  CMOSN   W={2*w_}   L={2*lambda}
+    + AS={5*2*w_*lambda} PS={10*lambda+2*2*w_} AD={5*2*w_*lambda} PD={10*lambda+2*2*w_}
+
+.ends c2_pd
+
+.subckt c2_pu out p1c g0c g1c vdd w_ = {5*lambda}
+
+    .param w1 = {2*w_}
+
+    
+    ** Internal node i1p is the dual of i1
+
+    M1      i1p      g0c       vdd     vdd  CMOSP   W={2*w1}   L={2*lambda}
+    + AS={5*2*w1*lambda} PS={10*lambda+2*2*w1} AD={5*2*w1*lambda} PD={10*lambda+2*2*w1}
+
+    M2      i1p      p1c       vdd     vdd  CMOSP   W={2*w1}   L={2*lambda}
+    + AS={5*2*w1*lambda} PS={10*lambda+2*2*w1} AD={5*2*w1*lambda} PD={10*lambda+2*2*w1}
+
+    M3      out      g1c       i1p     vdd  CMOSP   W={2*w1}   L={2*lambda}
+    + AS={5*2*w1*lambda} PS={10*lambda+2*2*w1} AD={5*2*w1*lambda} PD={10*lambda+2*2*w1}
+
+.ends c2_pu
+
+.subckt c2_total c2 p1c g0c g1c vdd gnd w_unit={5*lambda}
+
+    xpd  c2  p1c g0c g1c  gnd   c2_pd   w_={w_unit}
+    xpu  c2  p1c g0c g1c  vdd   c2_pu   w_={w_unit}
+
+.ends c2_total
+
+.subckt c1_total c1 g0c vdd gnd w_unit={5*lambda}
+
+    .param width_P = {2*w_unit}
+    .param width_N = {w_unit}
+
+    ** invertor -
+
+    M1      c1       g0c       gnd     gnd  CMOSN   W={width_N}   L={2*lambda}
+    + AS={5*width_N*lambda} PS={10*lambda+2*width_N} AD={5*width_N*lambda} PD={10*lambda+2*width_N}
+    M2      c1       g0c       vdd     vdd  CMOSP   W={width_P}   L={2*lambda}
+    + AS={5*width_P*lambda} PS={10*lambda+2*width_P} AD={5*width_P*lambda} PD={10*lambda+2*width_P}
+
+.ends c1_total
+
+

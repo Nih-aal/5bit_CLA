@@ -1,0 +1,222 @@
+magic
+tech scmos
+timestamp 1763127746
+<< nwell >>
+rect 25 -6 122 44
+<< ntransistor >>
+rect 36 -22 38 -12
+rect 43 -22 45 -12
+rect 59 -22 61 -12
+rect 66 -22 68 -12
+rect 93 -22 95 -12
+rect 109 -22 111 -12
+<< ptransistor >>
+rect 36 0 38 20
+rect 43 0 45 20
+rect 59 0 61 20
+rect 66 0 68 20
+rect 93 0 95 20
+rect 109 0 111 20
+<< ndiffusion >>
+rect 31 -15 36 -12
+rect 35 -19 36 -15
+rect 31 -22 36 -19
+rect 38 -22 43 -12
+rect 45 -15 50 -12
+rect 45 -19 46 -15
+rect 45 -22 50 -19
+rect 54 -15 59 -12
+rect 58 -19 59 -15
+rect 54 -22 59 -19
+rect 61 -22 66 -12
+rect 68 -15 73 -12
+rect 68 -19 69 -15
+rect 68 -22 73 -19
+rect 88 -15 93 -12
+rect 92 -19 93 -15
+rect 88 -22 93 -19
+rect 95 -15 100 -12
+rect 95 -19 96 -15
+rect 95 -22 100 -19
+rect 104 -15 109 -12
+rect 108 -19 109 -15
+rect 104 -22 109 -19
+rect 111 -15 116 -12
+rect 111 -19 112 -15
+rect 111 -22 116 -19
+<< pdiffusion >>
+rect 31 18 36 20
+rect 35 14 36 18
+rect 31 6 36 14
+rect 35 2 36 6
+rect 31 0 36 2
+rect 38 0 43 20
+rect 45 18 50 20
+rect 45 14 46 18
+rect 45 6 50 14
+rect 45 2 46 6
+rect 45 0 50 2
+rect 54 18 59 20
+rect 58 14 59 18
+rect 54 6 59 14
+rect 58 2 59 6
+rect 54 0 59 2
+rect 61 0 66 20
+rect 68 18 73 20
+rect 68 14 69 18
+rect 68 6 73 14
+rect 68 2 69 6
+rect 68 0 73 2
+rect 88 18 93 20
+rect 92 14 93 18
+rect 88 6 93 14
+rect 92 2 93 6
+rect 88 0 93 2
+rect 95 18 100 20
+rect 95 14 96 18
+rect 95 6 100 14
+rect 95 2 96 6
+rect 95 0 100 2
+rect 104 18 109 20
+rect 108 14 109 18
+rect 104 6 109 14
+rect 108 2 109 6
+rect 104 0 109 2
+rect 111 18 116 20
+rect 111 14 112 18
+rect 111 6 116 14
+rect 111 2 112 6
+rect 111 0 116 2
+<< ndcontact >>
+rect 31 -19 35 -15
+rect 46 -19 50 -15
+rect 54 -19 58 -15
+rect 69 -19 73 -15
+rect 88 -19 92 -15
+rect 96 -19 100 -15
+rect 104 -19 108 -15
+rect 112 -19 116 -15
+<< pdcontact >>
+rect 31 14 35 18
+rect 31 2 35 6
+rect 46 14 50 18
+rect 46 2 50 6
+rect 54 14 58 18
+rect 54 2 58 6
+rect 69 14 73 18
+rect 69 2 73 6
+rect 88 14 92 18
+rect 88 2 92 6
+rect 96 14 100 18
+rect 96 2 100 6
+rect 104 14 108 18
+rect 104 2 108 6
+rect 112 14 116 18
+rect 112 2 116 6
+<< psubstratepcontact >>
+rect 68 -52 73 -47
+<< nsubstratencontact >>
+rect 114 36 119 41
+<< polysilicon >>
+rect 36 20 38 23
+rect 43 20 45 22
+rect 59 20 61 23
+rect 66 20 68 22
+rect 93 20 95 23
+rect 109 20 111 23
+rect 36 -12 38 0
+rect 43 -3 45 0
+rect 43 -12 45 -9
+rect 59 -12 61 0
+rect 66 -3 68 0
+rect 66 -12 68 -9
+rect 93 -12 95 0
+rect 109 -12 111 0
+rect 36 -25 38 -22
+rect 43 -25 45 -22
+rect 59 -25 61 -22
+rect 66 -25 68 -22
+rect 93 -25 95 -22
+rect 109 -25 111 -22
+<< polycontact >>
+rect 42 22 46 26
+rect 65 22 69 26
+rect 32 -11 36 -7
+rect 55 -11 59 -7
+rect 89 -11 93 -7
+rect 105 -11 109 -7
+rect 42 -29 46 -25
+rect 65 -29 69 -25
+<< metal1 >>
+rect 25 44 122 49
+rect 31 18 35 44
+rect 42 26 46 27
+rect 54 18 58 44
+rect 65 26 69 36
+rect 88 18 92 44
+rect 104 18 108 44
+rect 114 41 119 44
+rect 31 6 35 14
+rect 46 6 50 14
+rect 54 6 58 14
+rect 69 6 73 14
+rect 88 6 92 14
+rect 96 6 100 14
+rect 104 6 108 14
+rect 112 6 116 14
+rect 46 -7 50 2
+rect 69 -7 73 2
+rect 96 -7 100 2
+rect 112 -7 116 2
+rect 14 -11 32 -7
+rect 46 -11 55 -7
+rect 69 -11 89 -7
+rect 96 -11 105 -7
+rect 112 -11 128 -7
+rect 46 -15 50 -11
+rect 69 -15 73 -11
+rect 96 -15 100 -11
+rect 112 -15 116 -11
+rect 14 -35 19 -30
+rect 14 -44 20 -39
+rect 31 -47 35 -19
+rect 42 -39 46 -29
+rect 54 -47 58 -19
+rect 65 -30 69 -29
+rect 88 -47 92 -19
+rect 104 -47 108 -19
+rect 25 -52 68 -47
+rect 73 -52 122 -47
+<< m2contact >>
+rect 41 27 47 32
+rect 64 36 70 41
+rect 19 -35 24 -30
+rect 20 -44 25 -39
+rect 41 -44 47 -39
+rect 64 -35 70 -30
+<< metal2 >>
+rect 25 36 64 41
+rect 70 36 83 41
+rect 30 27 41 32
+rect 47 27 74 32
+rect 30 -30 35 27
+rect 24 -35 64 -30
+rect 70 -35 74 -30
+rect 78 -39 83 36
+rect 25 -44 41 -39
+rect 47 -44 83 -39
+<< labels >>
+rlabel pdiffusion 40 10 40 10 1 intermediate1
+rlabel metal1 52 -9 52 -9 1 d_bar
+rlabel metal1 16 -9 16 -9 3 d
+rlabel ndiffusion 40 -17 40 -17 1 intermediate2
+rlabel metal1 17 -42 17 -42 3 clk_bar
+rlabel pdiffusion 63 10 63 10 1 intermediate3
+rlabel metal1 71 -9 71 -9 1 q_temp
+rlabel ndiffusion 63 -17 63 -17 1 intermediate4
+rlabel metal1 102 -9 102 -9 1 q_barr
+rlabel metal1 120 -9 120 -9 7 q
+rlabel metal1 25 44 122 44 5 Vdd
+rlabel metal1 83 -50 83 -50 1 Gnd
+rlabel metal1 16 -33 16 -33 3 clk
+<< end >>
